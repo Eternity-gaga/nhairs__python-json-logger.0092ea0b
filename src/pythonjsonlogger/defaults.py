@@ -185,7 +185,7 @@ def use_enum_default(obj: Any) -> TypeGuard[enum.Enum | enum.EnumMeta]:
 
     Supports both enum classes and enum values.
     """
-    return isinstance(obj, (enum.Enum, enum.EnumMeta))
+    return isinstance(obj, (enum.EnumMeta, enum.Enum))
 
 
 def enum_default(obj: enum.Enum | enum.EnumMeta) -> Any | list[Any]:
