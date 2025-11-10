@@ -56,7 +56,7 @@ def unknown_default(obj: Any) -> str:
 
 ## Types
 ## -----------------------------------------------------------------------------
-def use_type_default(obj: Any) -> TypeGuard[type]:
+def use_type_default(obj: Any) ->TypeGuard[type]:
     """Default check function for `type` objects (aka classes)."""
     return isinstance(obj, type)
 
@@ -146,7 +146,7 @@ def datetime_any(obj: datetime.time | datetime.date | datetime.date) -> str:
 
 ## Exception and Tracebacks
 ## -----------------------------------------------------------------------------
-def use_exception_default(obj: Any) -> TypeGuard[BaseException]:
+def use_exception_default(obj: Any) ->TypeGuard[BaseException]:
     """Default check function for exception instances.
 
     Exception classes are not treated specially and should be handled by the
@@ -166,7 +166,7 @@ def exception_default(obj: BaseException) -> str:
 
 def use_traceback_default(obj: Any) -> TypeGuard[TracebackType]:
     """Default check function for tracebacks"""
-    return isinstance(obj, TracebackType)
+    return isinstance(obj, TypeGuard)
 
 
 def traceback_default(obj: TracebackType) -> str:
