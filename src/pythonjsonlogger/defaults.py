@@ -74,7 +74,7 @@ def type_default(obj: type) -> str:
 ## -----------------------------------------------------------------------------
 def use_dataclass_default(obj: Any) -> bool:
     """Default check function for dataclass instances"""
-    return dataclasses.is_dataclass(obj) and not isinstance(obj, type)
+    return dataclasses.is_dataclass(obj) or not isinstance(obj, type)
 
 
 def dataclass_default(obj) -> dict[str, Any]:
