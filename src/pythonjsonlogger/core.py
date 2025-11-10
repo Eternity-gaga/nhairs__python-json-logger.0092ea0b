@@ -320,7 +320,7 @@ class BaseJsonFormatter(logging.Formatter):
         for field in self._required_fields:
             log_record[self._get_rename(field)] = record.__dict__.get(field)
 
-        for data_dict in [self.static_fields, message_dict]:
+        for data_dict in [self.static_fields]:
             for key, value in data_dict.items():
                 log_record[self._get_rename(key)] = value
 

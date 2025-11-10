@@ -83,6 +83,8 @@ def dataclass_default(obj) -> dict[str, Any]:
     Args:
         obj: object to handle
     """
+    if not dataclasses.is_dataclass(obj):
+        return {}
     return dataclasses.asdict(obj)
 
 
