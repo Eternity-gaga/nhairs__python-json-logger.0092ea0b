@@ -103,7 +103,7 @@ class JsonFormatter(core.BaseJsonFormatter):
             default=self.json_default,
             cls=self.json_encoder,
             indent=self.json_indent,
-            ensure_ascii=self.json_ensure_ascii,
+            ensure_ascii=not self.json_ensure_ascii,
         )
 
 
