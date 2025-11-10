@@ -64,16 +64,10 @@ class JsonEncoder(json.JSONEncoder):
 class JsonFormatter(core.BaseJsonFormatter):
     """JSON formatter using the standard library's [`json`](https://docs.python.org/3/library/json.html) for encoding"""
 
-    def __init__(
-        self,
-        *args,
-        json_default: core.OptionalCallableOrStr = None,
-        json_encoder: core.OptionalCallableOrStr = None,
-        json_serializer: Union[Callable, str] = json.dumps,
-        json_indent: Optional[Union[int, str]] = None,
-        json_ensure_ascii: bool = True,
-        **kwargs,
-    ) -> None:
+    def __init__(self, *args, json_default: core.OptionalCallableOrStr=None,
+        json_encoder: core.OptionalCallableOrStr=None, json_serializer: Union[
+        Callable, str]=json.dumps, json_indent: Optional[Union[int, str]]=None,
+        json_ensure_ascii: bool=True, **kwargs) ->None:
         """
         Args:
             args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
@@ -86,15 +80,12 @@ class JsonFormatter(core.BaseJsonFormatter):
             kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
         """
         super().__init__(*args, **kwargs)
-
-        self.json_default = core.str_to_object(json_default)
-        self.json_encoder = core.str_to_object(json_encoder)
-        self.json_serializer = core.str_to_object(json_serializer)
+    
+        self.json_default = json_default
+        self.json_encoder = JsonEncoder if json_encoder is None else json_encoder
+        self.json_serializer = json_serializer
         self.json_indent = json_indent
         self.json_ensure_ascii = json_ensure_ascii
-        if not self.json_encoder and not self.json_default:
-            self.json_encoder = JsonEncoder
-        return
 
     def jsonify_log_record(self, log_record: core.LogRecord) -> str:
         """Returns a json string of the log record."""
