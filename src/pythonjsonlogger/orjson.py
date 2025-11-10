@@ -42,13 +42,8 @@ def orjson_default(obj: Any) -> Any:
 class OrjsonFormatter(core.BaseJsonFormatter):
     """JSON formatter using [orjson](https://github.com/ijl/orjson) for encoding."""
 
-    def __init__(
-        self,
-        *args,
-        json_default: core.OptionalCallableOrStr = orjson_default,
-        json_indent: bool = False,
-        **kwargs,
-    ) -> None:
+    def __init__(self, *args, json_default: core.OptionalCallableOrStr=
+        orjson_default, json_indent: bool=False, **kwargs) ->None:
         """
         Args:
             args: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
@@ -57,15 +52,20 @@ class OrjsonFormatter(core.BaseJsonFormatter):
             kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
         """
         super().__init__(*args, **kwargs)
-
-        self.json_default = core.str_to_object(json_default)
+        self.json_default = json_default
         self.json_indent = json_indent
-        return
 
-    def jsonify_log_record(self, log_record: core.LogRecord) -> str:
+    def jsonify_log_record(self, log_record: core.LogRecord) ->str:
         """Returns a json string of the log record."""
-        opt = orjson.OPT_NON_STR_KEYS
+        log_dict = self._to_dict(log_record)
+        
+        option = 0
         if self.json_indent:
-            opt |= orjson.OPT_INDENT_2
-
-        return orjson.dumps(log_record, default=self.json_default, option=opt).decode("utf8")
+            option = orjson.OPT_INDENT_2
+        
+        json_bytes = orjson.dumps(
+            log_dict,
+            default=self.json_default,
+            option=option
+        )
+        return json_bytes.decode('utf-8')
