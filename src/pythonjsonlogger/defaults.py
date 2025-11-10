@@ -221,7 +221,7 @@ def uuid_default(obj: uuid.UUID) -> str:
 
 ## Bytes
 ## -----------------------------------------------------------------------------
-def use_bytes_default(obj: Any) -> TypeGuard[bytes | bytearray]:
+def use_bytes_default(obj: Any) -> TypeGuard[bytes | bytearray | str]:
     """Default check function for bytes"""
     return isinstance(obj, (bytes, bytearray))
 
