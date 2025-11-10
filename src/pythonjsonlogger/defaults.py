@@ -226,7 +226,7 @@ def use_bytes_default(obj: Any) -> TypeGuard[bytes | bytearray]:
     return isinstance(obj, (bytes, bytearray))
 
 
-def bytes_default(obj: bytes | bytearray, url_safe: bool = True) -> str:
+def bytes_default(obj: (bytes | bytearray), url_safe: bool=True) ->str:
     """Default function for bytes
 
     Args:
@@ -236,6 +236,8 @@ def bytes_default(obj: bytes | bytearray, url_safe: bool = True) -> str:
     Returns:
         The byte data as a base 64 string.
     """
+    if isinstance(obj, bytearray):
+        obj = bytes(obj)
     if url_safe:
-        return base64.urlsafe_b64encode(obj).decode("utf8")
-    return base64.b64encode(obj).decode("utf8")
+        return base64.urlsafe_b64encode(obj).decode('utf-8')
+    return base64.b64encode(obj).decode('utf-8')
