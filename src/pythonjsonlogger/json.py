@@ -96,15 +96,22 @@ class JsonFormatter(core.BaseJsonFormatter):
             self.json_encoder = JsonEncoder
         return
 
-    def jsonify_log_record(self, log_record: core.LogRecord) -> str:
+    def jsonify_log_record(self, log_record: core.LogRecord) ->str:
         """Returns a json string of the log record."""
-        return self.json_serializer(
-            log_record,
-            default=self.json_default,
-            cls=self.json_encoder,
-            indent=self.json_indent,
-            ensure_ascii=self.json_ensure_ascii,
-        )
+        if self.json_encoder:
+            return self.json_serializer(
+                log_record,
+                cls=self.json_encoder,
+                indent=self.json_indent,
+                ensure_ascii=self.json_ensure_ascii,
+            )
+        else:
+            return self.json_serializer(
+                log_record,
+                default=self.json_default,
+                indent=self.json_indent,
+                ensure_ascii=self.json_ensure_ascii,
+            )
 
 
 ### DEPRECATED COMPATIBILITY
