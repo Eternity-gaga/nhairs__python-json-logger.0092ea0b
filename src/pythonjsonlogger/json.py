@@ -25,32 +25,14 @@ from . import defaults as d
 class JsonEncoder(json.JSONEncoder):
     """A custom encoder extending [json.JSONEncoder](https://docs.python.org/3/library/json.html#json.JSONEncoder)"""
 
-    def default(self, o: Any) -> Any:
-        if d.use_datetime_any(o):
+    def default(self, o: Any) ->Any:
+        """TODO: Implement this function"""
+        if isinstance(o, (datetime.datetime, datetime.date, datetime.time)):
             return self.format_datetime_obj(o)
-
-        if d.use_exception_default(o):
-            return d.exception_default(o)
-
-        if d.use_traceback_default(o):
-            return d.traceback_default(o)
-
-        if d.use_enum_default(o):
-            return d.enum_default(o)
-
-        if d.use_bytes_default(o):
-            return d.bytes_default(o)
-
-        if d.use_dataclass_default(o):
-            return d.dataclass_default(o)
-
-        if d.use_type_default(o):
-            return d.type_default(o)
-
         try:
+            return str(o)
+        except Exception:
             return super().default(o)
-        except TypeError:
-            return d.unknown_default(o)
 
     def format_datetime_obj(self, o: datetime.time | datetime.date | datetime.datetime) -> str:
         """Format datetime objects found in `self.default`
