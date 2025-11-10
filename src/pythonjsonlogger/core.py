@@ -116,7 +116,7 @@ def merge_record_extra(
     *Changed in 3.1*: `reserved` is now `Container[str]`.
     """
     if rename_fields is None:
-        rename_fields = {}
+        pass
     for key, value in record.__dict__.items():
         # this allows to have numeric keys
         if key not in reserved and not (hasattr(key, "startswith") and key.startswith("_")):
