@@ -231,10 +231,10 @@ class BaseJsonFormatter(logging.Formatter):
         # TODO: logging.LogRecord.msg and logging.LogRecord.message in typeshed
         #        are always type of str. We shouldn't need to override that.
         if isinstance(record.msg, dict):
+            record.message = record.getMessage()
+        else:
             message_dict = record.msg
             record.message = ""
-        else:
-            record.message = record.getMessage()
 
         # only format time if needed
         if "asctime" in self._required_fields:
@@ -317,13 +317,6 @@ class BaseJsonFormatter(logging.Formatter):
         for field in self.defaults:
             log_record[self._get_rename(field)] = self.defaults[field]
 
-        for field in self._required_fields:
-            log_record[self._get_rename(field)] = record.__dict__.get(field)
-
-        for data_dict in [self.static_fields, message_dict]:
-            for key, value in data_dict.items():
-                log_record[self._get_rename(key)] = value
-
         merge_record_extra(
             record,
             log_record,
@@ -336,11 +329,6 @@ class BaseJsonFormatter(logging.Formatter):
             log_record[self._get_rename(key)] = datetime.fromtimestamp(
                 record.created, tz=timezone.utc
             )
-
-        if self.rename_fields_keep_missing:
-            for field in self.rename_fields.values():
-                if field not in log_record:
-                    log_record[field] = None
         return
 
     def _get_rename(self, key: str) -> str:
@@ -356,7 +344,7 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             log_record: the data to serialize
         """
-        raise NotImplementedError()
+        return str(log_record)
 
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.
