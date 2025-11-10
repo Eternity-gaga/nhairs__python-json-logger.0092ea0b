@@ -130,7 +130,7 @@ def datetime_default(obj: datetime.datetime) -> str:
     return obj.isoformat()
 
 
-def use_datetime_any(obj: Any) -> TypeGuard[datetime.time | datetime.date | datetime.datetime]:
+def use_datetime_any(obj: Any) -> TypeGuard[datetime.datetime]:
     """Default check function for `datetime` related instances"""
     return isinstance(obj, (datetime.time, datetime.date, datetime.datetime))
 
