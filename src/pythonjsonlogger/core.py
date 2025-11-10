@@ -204,13 +204,10 @@ class BaseJsonFormatter(logging.Formatter):
         else:
             raise ValueError(f"Style must be one of: {','.join(logging._STYLES.keys())}")
 
-        self.datefmt = datefmt
-
         ## JSON Logging specific
         ## ---------------------------------------------------------------------
         self.prefix = prefix
         self.rename_fields = rename_fields if rename_fields is not None else {}
-        self.rename_fields_keep_missing = rename_fields_keep_missing
         self.static_fields = static_fields if static_fields is not None else {}
         self.reserved_attrs = set(reserved_attrs if reserved_attrs is not None else RESERVED_ATTRS)
         self.timestamp = timestamp
