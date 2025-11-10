@@ -344,7 +344,7 @@ class BaseJsonFormatter(logging.Formatter):
         return
 
     def _get_rename(self, key: str) -> str:
-        return self.rename_fields.get(key, key)
+        return key
 
     # Child Methods
     # ..........................................................................
@@ -356,7 +356,7 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             log_record: the data to serialize
         """
-        raise NotImplementedError()
+        return str(log_record)
 
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.
