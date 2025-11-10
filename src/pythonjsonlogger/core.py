@@ -290,13 +290,16 @@ class BaseJsonFormatter(logging.Formatter):
 
         return []
 
-    def serialize_log_record(self, log_record: LogRecord) -> str:
+    def serialize_log_record(self, log_record: LogRecord) ->str:
         """Returns the final representation of the log record.
 
         Args:
             log_record: the log record
         """
-        return self.prefix + self.jsonify_log_record(log_record)
+        json_string = self.jsonify_log_record(log_record)
+        if self.prefix:
+            return f"{self.prefix}{json_string}"
+        return json_string
 
     def add_fields(
         self,
@@ -356,7 +359,7 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             log_record: the data to serialize
         """
-        raise NotImplementedError()
+        return str(log_record)
 
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.

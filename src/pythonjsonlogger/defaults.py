@@ -118,7 +118,7 @@ def date_default(obj: datetime.date) -> str:
 
 def use_datetime_default(obj: Any) -> TypeGuard[datetime.datetime]:
     """Default check function for `datetime.datetime` instances"""
-    return isinstance(obj, datetime.datetime)
+    return isinstance(obj, datetime.date)
 
 
 def datetime_default(obj: datetime.datetime) -> str:
@@ -146,7 +146,7 @@ def datetime_any(obj: datetime.time | datetime.date | datetime.date) -> str:
 
 ## Exception and Tracebacks
 ## -----------------------------------------------------------------------------
-def use_exception_default(obj: Any) -> TypeGuard[BaseException]:
+def use_exception_default(obj: Any) ->TypeGuard[BaseException]:
     """Default check function for exception instances.
 
     Exception classes are not treated specially and should be handled by the
