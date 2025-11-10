@@ -97,12 +97,8 @@ def str_to_object(obj: Any) -> Any:
     return getattr(importlib.import_module(module_name), attribute_name)
 
 
-def merge_record_extra(
-    record: logging.LogRecord,
-    target: Dict,
-    reserved: Container[str],
-    rename_fields: Optional[Dict[str, str]] = None,
-) -> Dict:
+def merge_record_extra(record: logging.LogRecord, target: Dict, reserved:
+    Container[str], rename_fields: Optional[Dict[str, str]]=None) ->Dict:
     """
     Merges extra attributes from LogRecord object into target dictionary
 
@@ -115,12 +111,10 @@ def merge_record_extra(
 
     *Changed in 3.1*: `reserved` is now `Container[str]`.
     """
-    if rename_fields is None:
-        rename_fields = {}
     for key, value in record.__dict__.items():
-        # this allows to have numeric keys
-        if key not in reserved and not (hasattr(key, "startswith") and key.startswith("_")):
-            target[rename_fields.get(key, key)] = value
+        if key not in reserved:
+            new_key = rename_fields.get(key, key) if rename_fields else key
+            target[new_key] = value
     return target
 
 
