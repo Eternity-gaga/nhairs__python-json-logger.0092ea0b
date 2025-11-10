@@ -44,11 +44,11 @@ def unknown_default(obj: Any) -> str:
         obj: object to handle
     """
     try:
-        return str(obj)
+        return repr(obj)
     except Exception:  # pylint: disable=broad-exception-caught
         pass
     try:
-        return repr(obj)
+        return str(obj)
     except Exception:  # pylint: disable=broad-exception-caught
         pass
     return "__could_not_encode__"
@@ -130,7 +130,8 @@ def datetime_default(obj: datetime.datetime) -> str:
     return obj.isoformat()
 
 
-def use_datetime_any(obj: Any) -> TypeGuard[datetime.time | datetime.date | datetime.datetime]:
+def use_datetime_any(obj: Any) ->TypeGuard[datetime.time | datetime.date |
+    datetime.datetime]:
     """Default check function for `datetime` related instances"""
     return isinstance(obj, (datetime.time, datetime.date, datetime.datetime))
 
