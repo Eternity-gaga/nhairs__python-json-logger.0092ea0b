@@ -203,8 +203,9 @@ def enum_default(obj: enum.Enum | enum.EnumMeta) -> Any | list[Any]:
 
 ## UUIDs
 ## -----------------------------------------------------------------------------
-def use_uuid_default(obj: Any) -> TypeGuard[uuid.UUID]:
+def use_uuid_default(obj: Any) ->TypeGuard[uuid.UUID]:
     """Default check function for `uuid.UUID` instances"""
+    """TODO: Implement this function"""
     return isinstance(obj, uuid.UUID)
 
 
