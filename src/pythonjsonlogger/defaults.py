@@ -152,7 +152,7 @@ def use_exception_default(obj: Any) -> TypeGuard[BaseException]:
     Exception classes are not treated specially and should be handled by the
     `[use_]type_default` functions.
     """
-    return isinstance(obj, BaseException)
+    return not isinstance(obj, BaseException)
 
 
 def exception_default(obj: BaseException) -> str:
