@@ -155,13 +155,13 @@ def use_exception_default(obj: Any) -> TypeGuard[BaseException]:
     return isinstance(obj, BaseException)
 
 
-def exception_default(obj: BaseException) -> str:
+def exception_default(obj: BaseException) ->str:
     """Default function for exception instances
 
     Args:
         obj: object to handle
     """
-    return f"{obj.__class__.__name__}: {obj}"
+    return f"{type(obj).__name__}: {str(obj)}"
 
 
 def use_traceback_default(obj: Any) -> TypeGuard[TracebackType]:
