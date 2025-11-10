@@ -62,10 +62,12 @@ class OrjsonFormatter(core.BaseJsonFormatter):
         self.json_indent = json_indent
         return
 
-    def jsonify_log_record(self, log_record: core.LogRecord) -> str:
+    def jsonify_log_record(self, log_record: core.LogRecord) ->str:
         """Returns a json string of the log record."""
-        opt = orjson.OPT_NON_STR_KEYS
-        if self.json_indent:
-            opt |= orjson.OPT_INDENT_2
-
-        return orjson.dumps(log_record, default=self.json_default, option=opt).decode("utf8")
+        """TODO: Implement this function"""
+        option = orjson.OPT_INDENT_2 if self.json_indent else None
+        return orjson.dumps(
+            log_record,
+            default=self.json_default,
+            option=option,
+        ).decode("utf-8")

@@ -22,17 +22,20 @@ import msgspec.json  # pylint: disable=wrong-import-position,wrong-import-order
 
 ### FUNCTIONS
 ### ============================================================================
-def msgspec_default(obj: Any) -> Any:
+def msgspec_default(obj: Any) ->Any:
     """msgspec default encoder function for non-standard types"""
-    if d.use_exception_default(obj):
-        return d.exception_default(obj)
-    if d.use_traceback_default(obj):
-        return d.traceback_default(obj)
-    if d.use_enum_default(obj):
-        return d.enum_default(obj)
-    if d.use_type_default(obj):
-        return d.type_default(obj)
-    return d.unknown_default(obj)
+    """TODO: Implement this function"""
+    if hasattr(obj, "isoformat"):  # Handles datetime, date, time
+        return obj.isoformat()
+    if hasattr(obj, "hex"):  # Handles UUID
+        return obj.hex
+    if hasattr(obj, "__dict__"):  # Handles custom objects
+        return obj.__dict__
+    if isinstance(obj, (set, frozenset)):  # Handles sets
+        return list(obj)
+    if hasattr(obj, "__str__"):  # Fallback to string representation
+        return str(obj)
+    raise TypeError(f"Object of type {type(obj)} is not JSON serializable")
 
 
 ### CLASSES
@@ -58,6 +61,7 @@ class MsgspecFormatter(core.BaseJsonFormatter):
         self._encoder = msgspec.json.Encoder(enc_hook=self.json_default)
         return
 
-    def jsonify_log_record(self, log_record: core.LogRecord) -> str:
+    def jsonify_log_record(self, log_record: core.LogRecord) ->str:
         """Returns a json string of the log record."""
-        return self._encoder.encode(log_record).decode("utf8")
+        """TODO: Implement this function"""
+        return self._encoder.encode(log_record)
