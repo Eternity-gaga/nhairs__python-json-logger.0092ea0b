@@ -26,8 +26,6 @@ def msgspec_default(obj: Any) -> Any:
     """msgspec default encoder function for non-standard types"""
     if d.use_exception_default(obj):
         return d.exception_default(obj)
-    if d.use_traceback_default(obj):
-        return d.traceback_default(obj)
     if d.use_enum_default(obj):
         return d.enum_default(obj)
     if d.use_type_default(obj):
@@ -58,6 +56,7 @@ class MsgspecFormatter(core.BaseJsonFormatter):
         self._encoder = msgspec.json.Encoder(enc_hook=self.json_default)
         return
 
-    def jsonify_log_record(self, log_record: core.LogRecord) -> str:
+    def jsonify_log_record(self, log_record: core.LogRecord) ->str:
         """Returns a json string of the log record."""
-        return self._encoder.encode(log_record).decode("utf8")
+        """TODO: Implement this function"""
+        return self._encoder.encode(log_record)
