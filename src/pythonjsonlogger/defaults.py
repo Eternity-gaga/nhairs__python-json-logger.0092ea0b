@@ -88,7 +88,7 @@ def dataclass_default(obj) -> dict[str, Any]:
 
 ## Dates and Times
 ## -----------------------------------------------------------------------------
-def use_time_default(obj: Any) -> TypeGuard[datetime.time]:
+def use_time_default(obj: Any) ->TypeGuard[datetime.time]:
     """Default check function for `datetime.time` instances"""
     return isinstance(obj, datetime.time)
 
