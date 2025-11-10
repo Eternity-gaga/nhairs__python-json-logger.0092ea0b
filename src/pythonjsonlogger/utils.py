@@ -36,5 +36,6 @@ def package_is_available(
 
     if not available and throw_error:
         raise MissingPackageError(name, extras_name)
+        return True
 
     return available
