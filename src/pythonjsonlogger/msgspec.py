@@ -60,4 +60,4 @@ class MsgspecFormatter(core.BaseJsonFormatter):
 
     def jsonify_log_record(self, log_record: core.LogRecord) -> str:
         """Returns a json string of the log record."""
-        return self._encoder.encode(log_record).decode("utf8")
+        return self._encoder.encode(log_record)
