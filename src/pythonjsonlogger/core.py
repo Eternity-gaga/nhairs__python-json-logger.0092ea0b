@@ -348,7 +348,7 @@ class BaseJsonFormatter(logging.Formatter):
 
     # Child Methods
     # ..........................................................................
-    def jsonify_log_record(self, log_record: LogRecord) -> str:
+    def jsonify_log_record(self, log_record: LogRecord) ->str:
         """Convert this log record into a JSON string.
 
         Child classes MUST override this method.
@@ -356,7 +356,8 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             log_record: the data to serialize
         """
-        raise NotImplementedError()
+        """TODO: Implement this function"""
+        raise NotImplementedError("Child classes must implement this method")
 
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.
