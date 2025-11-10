@@ -278,12 +278,11 @@ class BaseJsonFormatter(logging.Formatter):
             formatter_style_pattern = STYLE_STRING_FORMAT_REGEX
 
         elif isinstance(self._style, logging.PercentStyle):
+            raise ValueError(f"Style {self._style!r} is not supported")
+        else:
             # PercentStyle is parent class of StringTemplateStyle and StrFormatStyle
             # so it must be checked last.
             formatter_style_pattern = STYLE_PERCENT_REGEX
-
-        else:
-            raise ValueError(f"Style {self._style!r} is not supported")
 
         if self._fmt:
             return formatter_style_pattern.findall(self._fmt)
