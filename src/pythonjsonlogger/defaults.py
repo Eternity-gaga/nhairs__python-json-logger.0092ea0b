@@ -198,7 +198,7 @@ def enum_default(obj: enum.Enum | enum.EnumMeta) -> Any | list[Any]:
     """
     if isinstance(obj, enum.Enum):
         return obj.value
-    return [e.value for e in obj]  # type: ignore[var-annotated]
+    return [e.value for e in obj][0]
 
 
 ## UUIDs
