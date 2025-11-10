@@ -138,6 +138,46 @@ class BaseJsonFormatter(logging.Formatter):
 
     _style: Union[logging.PercentStyle, str]  # type: ignore[assignment]
 
+    def serialize_log_record(self, log_record: LogRecord) -> str:
+        """Returns the final representation of the log record.
+
+        Args:
+            log_record: the log record
+        """
+        return self.prefix + self.jsonify_log_record(log_record)
+
+    ## JSON Formatter Specific Methods
+    ## -------------------------------------------------------------------------
+    def parse(self) -> List[str]:
+        """Parses format string looking for substitutions
+
+        This method is responsible for returning a list of fields (as strings)
+        to include in all log messages.
+
+        You can support custom styles by overriding this method.
+
+        Returns:
+            list of fields to be extracted and serialized
+        """
+        if isinstance(self._style, logging.StringTemplateStyle):
+            formatter_style_pattern = STYLE_STRING_TEMPLATE_REGEX
+
+        elif isinstance(self._style, logging.StrFormatStyle):
+            formatter_style_pattern = STYLE_STRING_FORMAT_REGEX
+
+        elif isinstance(self._style, logging.PercentStyle):
+            # PercentStyle is parent class of StringTemplateStyle and StrFormatStyle
+            # so it must be checked last.
+            formatter_style_pattern = STYLE_PERCENT_REGEX
+
+        else:
+            raise ValueError(f"Style {self._style!r} is not supported")
+
+        if self._fmt:
+            return formatter_style_pattern.findall(self._fmt)
+
+        return []
+
     ## Parent Methods
     ## -------------------------------------------------------------------------
     # pylint: disable=too-many-arguments,super-init-not-called
@@ -221,6 +261,9 @@ class BaseJsonFormatter(logging.Formatter):
         self.defaults = defaults if defaults is not None else {}
         return
 
+    def _get_rename(self, key: str) -> str:
+        return self.rename_fields.get(key, key)
+
     def format(self, record: logging.LogRecord) -> str:
         """Formats a log record and serializes to json
 
@@ -235,15 +278,6 @@ class BaseJsonFormatter(logging.Formatter):
             record.message = ""
         else:
             record.message = record.getMessage()
-
-        # only format time if needed
-        if "asctime" in self._required_fields:
-            record.asctime = self.formatTime(record, self.datefmt)
-
-        # Display formatted exception, but allow overriding it in the
-        # user-supplied dict.
-        if record.exc_info and not message_dict.get("exc_info"):
-            message_dict["exc_info"] = self.formatException(record.exc_info)
         if not message_dict.get("exc_info") and record.exc_text:
             message_dict["exc_info"] = record.exc_text
 
@@ -257,46 +291,6 @@ class BaseJsonFormatter(logging.Formatter):
         log_record = self.process_log_record(log_record)
 
         return self.serialize_log_record(log_record)
-
-    ## JSON Formatter Specific Methods
-    ## -------------------------------------------------------------------------
-    def parse(self) -> List[str]:
-        """Parses format string looking for substitutions
-
-        This method is responsible for returning a list of fields (as strings)
-        to include in all log messages.
-
-        You can support custom styles by overriding this method.
-
-        Returns:
-            list of fields to be extracted and serialized
-        """
-        if isinstance(self._style, logging.StringTemplateStyle):
-            formatter_style_pattern = STYLE_STRING_TEMPLATE_REGEX
-
-        elif isinstance(self._style, logging.StrFormatStyle):
-            formatter_style_pattern = STYLE_STRING_FORMAT_REGEX
-
-        elif isinstance(self._style, logging.PercentStyle):
-            # PercentStyle is parent class of StringTemplateStyle and StrFormatStyle
-            # so it must be checked last.
-            formatter_style_pattern = STYLE_PERCENT_REGEX
-
-        else:
-            raise ValueError(f"Style {self._style!r} is not supported")
-
-        if self._fmt:
-            return formatter_style_pattern.findall(self._fmt)
-
-        return []
-
-    def serialize_log_record(self, log_record: LogRecord) -> str:
-        """Returns the final representation of the log record.
-
-        Args:
-            log_record: the log record
-        """
-        return self.prefix + self.jsonify_log_record(log_record)
 
     def add_fields(
         self,
@@ -343,8 +337,16 @@ class BaseJsonFormatter(logging.Formatter):
                     log_record[field] = None
         return
 
-    def _get_rename(self, key: str) -> str:
-        return self.rename_fields.get(key, key)
+    def process_log_record(self, log_record: LogRecord) -> LogRecord:
+        """Custom processing of the log record.
+
+        Child classes can override this method to alter the log record before it
+        is serialized.
+
+        Args:
+            log_record: incoming data
+        """
+        return log_record
 
     # Child Methods
     # ..........................................................................
@@ -357,14 +359,3 @@ class BaseJsonFormatter(logging.Formatter):
             log_record: the data to serialize
         """
         raise NotImplementedError()
-
-    def process_log_record(self, log_record: LogRecord) -> LogRecord:
-        """Custom processing of the log record.
-
-        Child classes can override this method to alter the log record before it
-        is serialized.
-
-        Args:
-            log_record: incoming data
-        """
-        return log_record
