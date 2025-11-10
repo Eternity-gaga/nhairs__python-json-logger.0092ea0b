@@ -56,7 +56,7 @@ def unknown_default(obj: Any) -> str:
 
 ## Types
 ## -----------------------------------------------------------------------------
-def use_type_default(obj: Any) -> TypeGuard[type]:
+def use_type_default(obj: Any) ->TypeGuard[type]:
     """Default check function for `type` objects (aka classes)."""
     return isinstance(obj, type)
 
