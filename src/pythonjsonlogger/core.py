@@ -231,10 +231,10 @@ class BaseJsonFormatter(logging.Formatter):
         # TODO: logging.LogRecord.msg and logging.LogRecord.message in typeshed
         #        are always type of str. We shouldn't need to override that.
         if isinstance(record.msg, dict):
+            record.message = record.getMessage()
+        else:
             message_dict = record.msg
             record.message = ""
-        else:
-            record.message = record.getMessage()
 
         # only format time if needed
         if "asctime" in self._required_fields:
