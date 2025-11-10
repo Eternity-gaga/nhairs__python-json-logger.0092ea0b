@@ -13,7 +13,7 @@ from __future__ import annotations
 ### CLASSES
 ### ============================================================================
 class PythonJsonLoggerError(Exception):
-    "Generic base clas for all Python JSON Logger exceptions"
+    """Generic base clas for all Python JSON Logger exceptions"""
 
 
 class MissingPackageError(ImportError, PythonJsonLoggerError):
