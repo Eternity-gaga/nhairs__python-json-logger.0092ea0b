@@ -89,9 +89,7 @@ class JsonFormatter(core.BaseJsonFormatter):
 
         self.json_default = core.str_to_object(json_default)
         self.json_encoder = core.str_to_object(json_encoder)
-        self.json_serializer = core.str_to_object(json_serializer)
         self.json_indent = json_indent
-        self.json_ensure_ascii = json_ensure_ascii
         if not self.json_encoder and not self.json_default:
             self.json_encoder = JsonEncoder
         return
