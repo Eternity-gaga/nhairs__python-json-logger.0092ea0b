@@ -175,7 +175,7 @@ def traceback_default(obj: TracebackType) -> str:
     Args:
         obj: object to handle
     """
-    return "".join(traceback.format_tb(obj)).strip()
+    return "".join(traceback.format_tb(obj))
 
 
 ## Enums
