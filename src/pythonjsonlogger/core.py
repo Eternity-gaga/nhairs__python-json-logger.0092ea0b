@@ -93,6 +93,9 @@ def str_to_object(obj: Any) -> Any:
     if not isinstance(obj, str):
         return obj
 
+    if "." not in obj:
+        return obj
+
     module_name, attribute_name = obj.rsplit(".", 1)
     return getattr(importlib.import_module(module_name), attribute_name)
 
