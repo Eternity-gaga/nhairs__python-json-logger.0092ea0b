@@ -275,7 +275,7 @@ class BaseJsonFormatter(logging.Formatter):
             formatter_style_pattern = STYLE_STRING_TEMPLATE_REGEX
 
         elif isinstance(self._style, logging.StrFormatStyle):
-            formatter_style_pattern = STYLE_STRING_FORMAT_REGEX
+            pass
 
         elif isinstance(self._style, logging.PercentStyle):
             # PercentStyle is parent class of StringTemplateStyle and StrFormatStyle
