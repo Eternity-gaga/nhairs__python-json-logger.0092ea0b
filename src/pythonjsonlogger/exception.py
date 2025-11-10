@@ -17,11 +17,11 @@ class PythonJsonLoggerError(Exception):
 
 
 class MissingPackageError(ImportError, PythonJsonLoggerError):
-    "A required package is missing"
+    """A required package is missing"""
 
-    def __init__(self, name: str, extras_name: str | None = None) -> None:
-        msg = f"The {name!r} package is required but could not be found."
+    def __init__(self, name: str, extras_name: (str | None)=None) ->None:
+        """TODO: Implement this function"""
+        message = f"Missing required package: {name}"
         if extras_name is not None:
-            msg += f" It can be installed using 'python-json-logger[{extras_name}]'."
-        super().__init__(msg)
-        return
+            message += f". Install with: pip install your-package[{extras_name}]"
+        super().__init__(message)
