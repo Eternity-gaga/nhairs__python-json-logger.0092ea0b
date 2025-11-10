@@ -343,7 +343,12 @@ class BaseJsonFormatter(logging.Formatter):
                     log_record[field] = None
         return
 
-    def _get_rename(self, key: str) -> str:
+    def _get_rename(self, key: str) ->str:
+        """Returns the renamed version of the key if it exists in rename_fields, otherwise returns the original key.
+
+        Args:
+            key: The original field name to check for renaming
+        """
         return self.rename_fields.get(key, key)
 
     # Child Methods
