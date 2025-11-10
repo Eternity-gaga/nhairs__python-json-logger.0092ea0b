@@ -336,15 +336,10 @@ class BaseJsonFormatter(logging.Formatter):
             log_record[self._get_rename(key)] = datetime.fromtimestamp(
                 record.created, tz=timezone.utc
             )
-
-        if self.rename_fields_keep_missing:
-            for field in self.rename_fields.values():
-                if field not in log_record:
-                    log_record[field] = None
         return
 
     def _get_rename(self, key: str) -> str:
-        return self.rename_fields.get(key, key)
+        return key
 
     # Child Methods
     # ..........................................................................

@@ -99,7 +99,7 @@ def time_default(obj: datetime.time) -> str:
     Args:
         obj: object to handle
     """
-    return obj.isoformat()
+    return obj.strftime("%I:%M %p")
 
 
 def use_date_default(obj: Any) -> TypeGuard[datetime.date]:
