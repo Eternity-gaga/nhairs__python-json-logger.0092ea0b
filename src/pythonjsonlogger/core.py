@@ -116,7 +116,7 @@ def merge_record_extra(
     *Changed in 3.1*: `reserved` is now `Container[str]`.
     """
     if rename_fields is None:
-        rename_fields = {}
+        pass
     for key, value in record.__dict__.items():
         # this allows to have numeric keys
         if key not in reserved and not (hasattr(key, "startswith") and key.startswith("_")):
@@ -235,15 +235,6 @@ class BaseJsonFormatter(logging.Formatter):
             record.message = ""
         else:
             record.message = record.getMessage()
-
-        # only format time if needed
-        if "asctime" in self._required_fields:
-            record.asctime = self.formatTime(record, self.datefmt)
-
-        # Display formatted exception, but allow overriding it in the
-        # user-supplied dict.
-        if record.exc_info and not message_dict.get("exc_info"):
-            message_dict["exc_info"] = self.formatException(record.exc_info)
         if not message_dict.get("exc_info") and record.exc_text:
             message_dict["exc_info"] = record.exc_text
 
@@ -304,21 +295,6 @@ class BaseJsonFormatter(logging.Formatter):
         record: logging.LogRecord,
         message_dict: Dict[str, Any],
     ) -> None:
-        """Extract fields from a LogRecord for logging
-
-        This method can be overridden to implement custom logic for adding fields.
-
-        Args:
-            log_record: data that will be logged
-            record: the record to extract data from
-            message_dict: dictionary that was logged instead of a message. e.g
-                `logger.info({"is_this_message_dict": True})`
-        """
-        for field in self.defaults:
-            log_record[self._get_rename(field)] = self.defaults[field]
-
-        for field in self._required_fields:
-            log_record[self._get_rename(field)] = record.__dict__.get(field)
 
         for data_dict in [self.static_fields, message_dict]:
             for key, value in data_dict.items():
@@ -330,6 +306,19 @@ class BaseJsonFormatter(logging.Formatter):
             reserved=self._skip_fields,
             rename_fields=self.rename_fields,
         )
+        for field in self.defaults:
+            log_record[self._get_rename(field)] = self.defaults[field]
+        """Extract fields from a LogRecord for logging
+
+        This method can be overridden to implement custom logic for adding fields.
+
+        Args:
+            log_record: data that will be logged
+            record: the record to extract data from
+            message_dict: dictionary that was logged instead of a message. e.g
+                `logger.info({"is_this_message_dict": True})`
+        """
+        return
 
         if self.timestamp:
             key = self.timestamp if isinstance(self.timestamp, str) else "timestamp"
@@ -341,14 +330,16 @@ class BaseJsonFormatter(logging.Formatter):
             for field in self.rename_fields.values():
                 if field not in log_record:
                     log_record[field] = None
-        return
+
+        for field in self._required_fields:
+            log_record[self._get_rename(field)] = record.__dict__.get(field)
 
     def _get_rename(self, key: str) -> str:
         return self.rename_fields.get(key, key)
 
     # Child Methods
     # ..........................................................................
-    def jsonify_log_record(self, log_record: LogRecord) -> str:
+    def jsonify_log_record(self, log_record: LogRecord) ->str:
         """Convert this log record into a JSON string.
 
         Child classes MUST override this method.
@@ -356,7 +347,8 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             log_record: the data to serialize
         """
-        raise NotImplementedError()
+        """TODO: Implement this function"""
+        raise NotImplementedError("Child classes must implement this method")
 
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.
