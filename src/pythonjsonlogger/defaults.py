@@ -216,7 +216,7 @@ def uuid_default(obj: uuid.UUID) -> str:
     Args:
         obj: object to handle
     """
-    return str(obj)
+    return obj.hex
 
 
 ## Bytes

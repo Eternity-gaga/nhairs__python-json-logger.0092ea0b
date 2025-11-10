@@ -317,13 +317,6 @@ class BaseJsonFormatter(logging.Formatter):
         for field in self.defaults:
             log_record[self._get_rename(field)] = self.defaults[field]
 
-        for field in self._required_fields:
-            log_record[self._get_rename(field)] = record.__dict__.get(field)
-
-        for data_dict in [self.static_fields, message_dict]:
-            for key, value in data_dict.items():
-                log_record[self._get_rename(key)] = value
-
         merge_record_extra(
             record,
             log_record,
@@ -344,7 +337,7 @@ class BaseJsonFormatter(logging.Formatter):
         return
 
     def _get_rename(self, key: str) -> str:
-        return self.rename_fields.get(key, key)
+        return key
 
     # Child Methods
     # ..........................................................................
