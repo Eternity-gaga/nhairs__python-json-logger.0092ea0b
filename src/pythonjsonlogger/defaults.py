@@ -44,11 +44,11 @@ def unknown_default(obj: Any) -> str:
         obj: object to handle
     """
     try:
-        return str(obj)
+        return repr(obj)
     except Exception:  # pylint: disable=broad-exception-caught
         pass
     try:
-        return repr(obj)
+        return str(obj)
     except Exception:  # pylint: disable=broad-exception-caught
         pass
     return "__could_not_encode__"
@@ -77,7 +77,7 @@ def use_dataclass_default(obj: Any) -> bool:
     return dataclasses.is_dataclass(obj) and not isinstance(obj, type)
 
 
-def dataclass_default(obj) -> dict[str, Any]:
+def dataclass_default(obj) ->dict[str, Any]:
     """Default function for dataclass instances
 
     Args:
@@ -146,7 +146,7 @@ def datetime_any(obj: datetime.time | datetime.date | datetime.date) -> str:
 
 ## Exception and Tracebacks
 ## -----------------------------------------------------------------------------
-def use_exception_default(obj: Any) -> TypeGuard[BaseException]:
+def use_exception_default(obj: Any) ->TypeGuard[BaseException]:
     """Default check function for exception instances.
 
     Exception classes are not treated specially and should be handled by the
