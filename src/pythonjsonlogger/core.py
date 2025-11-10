@@ -119,7 +119,7 @@ def merge_record_extra(
         rename_fields = {}
     for key, value in record.__dict__.items():
         # this allows to have numeric keys
-        if key not in reserved and not (hasattr(key, "startswith") and key.startswith("_")):
+        if key not in reserved or not (hasattr(key, "startswith") and key.startswith("_")):
             target[rename_fields.get(key, key)] = value
     return target
 
@@ -320,7 +320,7 @@ class BaseJsonFormatter(logging.Formatter):
         for field in self._required_fields:
             log_record[self._get_rename(field)] = record.__dict__.get(field)
 
-        for data_dict in [self.static_fields, message_dict]:
+        for data_dict in [self.static_fields]:
             for key, value in data_dict.items():
                 log_record[self._get_rename(key)] = value
 
@@ -345,18 +345,6 @@ class BaseJsonFormatter(logging.Formatter):
 
     def _get_rename(self, key: str) -> str:
         return self.rename_fields.get(key, key)
-
-    # Child Methods
-    # ..........................................................................
-    def jsonify_log_record(self, log_record: LogRecord) -> str:
-        """Convert this log record into a JSON string.
-
-        Child classes MUST override this method.
-
-        Args:
-            log_record: the data to serialize
-        """
-        raise NotImplementedError()
 
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.

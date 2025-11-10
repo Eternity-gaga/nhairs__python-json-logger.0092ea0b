@@ -83,6 +83,8 @@ def dataclass_default(obj) -> dict[str, Any]:
     Args:
         obj: object to handle
     """
+    if not dataclasses.is_dataclass(obj):
+        return {}
     return dataclasses.asdict(obj)
 
 
@@ -130,7 +132,8 @@ def datetime_default(obj: datetime.datetime) -> str:
     return obj.isoformat()
 
 
-def use_datetime_any(obj: Any) -> TypeGuard[datetime.time | datetime.date | datetime.datetime]:
+def use_datetime_any(obj: Any) ->TypeGuard[datetime.time | datetime.date |
+    datetime.datetime]:
     """Default check function for `datetime` related instances"""
     return isinstance(obj, (datetime.time, datetime.date, datetime.datetime))
 
@@ -152,7 +155,7 @@ def use_exception_default(obj: Any) -> TypeGuard[BaseException]:
     Exception classes are not treated specially and should be handled by the
     `[use_]type_default` functions.
     """
-    return isinstance(obj, BaseException)
+    return not isinstance(obj, BaseException)
 
 
 def exception_default(obj: BaseException) -> str:
