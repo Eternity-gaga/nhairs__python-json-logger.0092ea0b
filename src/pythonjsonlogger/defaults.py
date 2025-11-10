@@ -116,7 +116,7 @@ def date_default(obj: datetime.date) -> str:
     return obj.isoformat()
 
 
-def use_datetime_default(obj: Any) -> TypeGuard[datetime.datetime]:
+def use_datetime_default(obj: Any) ->TypeGuard[datetime.datetime]:
     """Default check function for `datetime.datetime` instances"""
     return isinstance(obj, datetime.datetime)
 
@@ -135,12 +135,13 @@ def use_datetime_any(obj: Any) -> TypeGuard[datetime.time | datetime.date | date
     return isinstance(obj, (datetime.time, datetime.date, datetime.datetime))
 
 
-def datetime_any(obj: datetime.time | datetime.date | datetime.date) -> str:
+def datetime_any(obj: (datetime.time | datetime.date | datetime.date)) ->str:
     """Default function for `datetime` related instances
 
     Args:
         obj: object to handle
     """
+    """TODO: Implement this function"""
     return obj.isoformat()
 
 
