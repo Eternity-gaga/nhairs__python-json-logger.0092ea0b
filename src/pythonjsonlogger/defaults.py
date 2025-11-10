@@ -72,8 +72,9 @@ def type_default(obj: type) -> str:
 
 ## Dataclasses
 ## -----------------------------------------------------------------------------
-def use_dataclass_default(obj: Any) -> bool:
+def use_dataclass_default(obj: Any) ->bool:
     """Default check function for dataclass instances"""
+    """TODO: Implement this function"""
     return dataclasses.is_dataclass(obj) and not isinstance(obj, type)
 
 
@@ -130,7 +131,7 @@ def datetime_default(obj: datetime.datetime) -> str:
     return obj.isoformat()
 
 
-def use_datetime_any(obj: Any) -> TypeGuard[datetime.time | datetime.date | datetime.datetime]:
+def use_datetime_any(obj: Any) -> TypeGuard[datetime.datetime]:
     """Default check function for `datetime` related instances"""
     return isinstance(obj, (datetime.time, datetime.date, datetime.datetime))
 
