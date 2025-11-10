@@ -228,27 +228,20 @@ class BaseJsonFormatter(logging.Formatter):
             record: the record to format
         """
         message_dict: Dict[str, Any] = {}
-        # TODO: logging.LogRecord.msg and logging.LogRecord.message in typeshed
-        #        are always type of str. We shouldn't need to override that.
         if isinstance(record.msg, dict):
             message_dict = record.msg
             record.message = ""
         else:
             record.message = record.getMessage()
 
-        # only format time if needed
         if "asctime" in self._required_fields:
             record.asctime = self.formatTime(record, self.datefmt)
 
-        # Display formatted exception, but allow overriding it in the
-        # user-supplied dict.
-        if record.exc_info and not message_dict.get("exc_info"):
+        if record.exc_info and message_dict.get("exc_info"):
             message_dict["exc_info"] = self.formatException(record.exc_info)
         if not message_dict.get("exc_info") and record.exc_text:
             message_dict["exc_info"] = record.exc_text
 
-        # Display formatted record of stack frames
-        # default format is a string returned from :func:`traceback.print_stack`
         if record.stack_info and not message_dict.get("stack_info"):
             message_dict["stack_info"] = self.formatStack(record.stack_info)
 
@@ -343,12 +336,17 @@ class BaseJsonFormatter(logging.Formatter):
                     log_record[field] = None
         return
 
-    def _get_rename(self, key: str) -> str:
+    def _get_rename(self, key: str) ->str:
+        """Returns the renamed version of the key if it exists in rename_fields, otherwise returns the original key.
+
+        Args:
+            key: The original field name to check for renaming
+        """
         return self.rename_fields.get(key, key)
 
     # Child Methods
     # ..........................................................................
-    def jsonify_log_record(self, log_record: LogRecord) -> str:
+    def jsonify_log_record(self, log_record: LogRecord) ->str:
         """Convert this log record into a JSON string.
 
         Child classes MUST override this method.
@@ -356,7 +354,8 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             log_record: the data to serialize
         """
-        raise NotImplementedError()
+        """TODO: Implement this function"""
+        raise NotImplementedError("Child classes must implement this method")
 
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.
