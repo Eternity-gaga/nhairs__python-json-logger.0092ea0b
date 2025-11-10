@@ -52,10 +52,9 @@ class MsgspecFormatter(core.BaseJsonFormatter):
             json_default: a function for encoding non-standard objects
             kwargs: see [BaseJsonFormatter][pythonjsonlogger.core.BaseJsonFormatter]
         """
-        super().__init__(*args, **kwargs)
-
         self.json_default = core.str_to_object(json_default)
         self._encoder = msgspec.json.Encoder(enc_hook=self.json_default)
+        super().__init__(*args, **kwargs)
         return
 
     def jsonify_log_record(self, log_record: core.LogRecord) -> str:
