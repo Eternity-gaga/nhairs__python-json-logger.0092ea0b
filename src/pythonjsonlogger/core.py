@@ -97,12 +97,8 @@ def str_to_object(obj: Any) -> Any:
     return getattr(importlib.import_module(module_name), attribute_name)
 
 
-def merge_record_extra(
-    record: logging.LogRecord,
-    target: Dict,
-    reserved: Container[str],
-    rename_fields: Optional[Dict[str, str]] = None,
-) -> Dict:
+def merge_record_extra(record: logging.LogRecord, target: Dict, reserved:
+    Container[str], rename_fields: Optional[Dict[str, str]]=None) ->Dict:
     """
     Merges extra attributes from LogRecord object into target dictionary
 
@@ -115,12 +111,10 @@ def merge_record_extra(
 
     *Changed in 3.1*: `reserved` is now `Container[str]`.
     """
-    if rename_fields is None:
-        rename_fields = {}
     for key, value in record.__dict__.items():
-        # this allows to have numeric keys
-        if key not in reserved and not (hasattr(key, "startswith") and key.startswith("_")):
-            target[rename_fields.get(key, key)] = value
+        if key not in reserved:
+            new_key = rename_fields.get(key, key) if rename_fields else key
+            target[new_key] = value
     return target
 
 
@@ -221,41 +215,26 @@ class BaseJsonFormatter(logging.Formatter):
         self.defaults = defaults if defaults is not None else {}
         return
 
-    def format(self, record: logging.LogRecord) -> str:
+    def format(self, record: logging.LogRecord) ->str:
         """Formats a log record and serializes to json
 
         Args:
             record: the record to format
         """
         message_dict: Dict[str, Any] = {}
-        # TODO: logging.LogRecord.msg and logging.LogRecord.message in typeshed
-        #        are always type of str. We shouldn't need to override that.
         if isinstance(record.msg, dict):
             message_dict = record.msg
-            record.message = ""
+            record.message = None
         else:
             record.message = record.getMessage()
 
-        # only format time if needed
-        if "asctime" in self._required_fields:
-            record.asctime = self.formatTime(record, self.datefmt)
+        if record.exc_info:
+            if not record.exc_text:
+                record.exc_text = self.formatException(record.exc_info)
 
-        # Display formatted exception, but allow overriding it in the
-        # user-supplied dict.
-        if record.exc_info and not message_dict.get("exc_info"):
-            message_dict["exc_info"] = self.formatException(record.exc_info)
-        if not message_dict.get("exc_info") and record.exc_text:
-            message_dict["exc_info"] = record.exc_text
-
-        # Display formatted record of stack frames
-        # default format is a string returned from :func:`traceback.print_stack`
-        if record.stack_info and not message_dict.get("stack_info"):
-            message_dict["stack_info"] = self.formatStack(record.stack_info)
-
-        log_record: LogRecord = {}
+        log_record: Dict[str, Any] = {}
         self.add_fields(log_record, record, message_dict)
         log_record = self.process_log_record(log_record)
-
         return self.serialize_log_record(log_record)
 
     ## JSON Formatter Specific Methods
