@@ -34,7 +34,7 @@ else:
 
 ### FUNCTIONS
 ### ============================================================================
-def unknown_default(obj: Any) -> str:
+def unknown_default(obj: Any) ->str:
     """Backup default function for any object type.
 
     Will attempt to use `str` or `repr`. If both functions error will return
@@ -45,13 +45,11 @@ def unknown_default(obj: Any) -> str:
     """
     try:
         return str(obj)
-    except Exception:  # pylint: disable=broad-exception-caught
-        pass
-    try:
-        return repr(obj)
-    except Exception:  # pylint: disable=broad-exception-caught
-        pass
-    return "__could_not_encode__"
+    except Exception:
+        try:
+            return repr(obj)
+        except Exception:
+            return "__could_not_encode__"
 
 
 ## Types
@@ -93,13 +91,13 @@ def use_time_default(obj: Any) -> TypeGuard[datetime.time]:
     return isinstance(obj, datetime.time)
 
 
-def time_default(obj: datetime.time) -> str:
+def time_default(obj: datetime.time) ->str:
     """Default function for `datetime.time` instances
 
     Args:
         obj: object to handle
     """
-    return obj.isoformat()
+    return obj.strftime("%I:%M %p")
 
 
 def use_date_default(obj: Any) -> TypeGuard[datetime.date]:
