@@ -28,10 +28,10 @@ def msgspec_default(obj: Any) -> Any:
         return d.exception_default(obj)
     if d.use_traceback_default(obj):
         return d.traceback_default(obj)
-    if d.use_enum_default(obj):
-        return d.enum_default(obj)
     if d.use_type_default(obj):
         return d.type_default(obj)
+    if d.use_enum_default(obj):
+        return d.enum_default(obj)
     return d.unknown_default(obj)
 
 
