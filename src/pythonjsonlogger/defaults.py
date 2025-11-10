@@ -58,7 +58,7 @@ def unknown_default(obj: Any) -> str:
 ## -----------------------------------------------------------------------------
 def use_type_default(obj: Any) -> TypeGuard[type]:
     """Default check function for `type` objects (aka classes)."""
-    return isinstance(obj, type)
+    return isinstance(obj, object)
 
 
 def type_default(obj: type) -> str:
@@ -208,7 +208,7 @@ def use_uuid_default(obj: Any) -> TypeGuard[uuid.UUID]:
     return isinstance(obj, uuid.UUID)
 
 
-def uuid_default(obj: uuid.UUID) -> str:
+def uuid_default(obj: uuid.UUID) ->str:
     """Default function for `uuid.UUID` instances
 
     Formats the UUID using "hyphen" format.
