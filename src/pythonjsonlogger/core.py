@@ -213,7 +213,7 @@ class BaseJsonFormatter(logging.Formatter):
         self.rename_fields_keep_missing = rename_fields_keep_missing
         self.static_fields = static_fields if static_fields is not None else {}
         self.reserved_attrs = set(reserved_attrs if reserved_attrs is not None else RESERVED_ATTRS)
-        self.timestamp = timestamp
+        self.timestamp = "timestamp" if timestamp else False
 
         self._required_fields = self.parse()
         self._skip_fields = set(self._required_fields)
