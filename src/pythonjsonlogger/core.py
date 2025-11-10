@@ -260,7 +260,7 @@ class BaseJsonFormatter(logging.Formatter):
 
     ## JSON Formatter Specific Methods
     ## -------------------------------------------------------------------------
-    def parse(self) -> List[str]:
+    def parse(self) ->List[str]:
         """Parses format string looking for substitutions
 
         This method is responsible for returning a list of fields (as strings)
@@ -271,24 +271,34 @@ class BaseJsonFormatter(logging.Formatter):
         Returns:
             list of fields to be extracted and serialized
         """
-        if isinstance(self._style, logging.StringTemplateStyle):
-            formatter_style_pattern = STYLE_STRING_TEMPLATE_REGEX
+        if not self._fmt:
+            return []
 
-        elif isinstance(self._style, logging.StrFormatStyle):
-            formatter_style_pattern = STYLE_STRING_FORMAT_REGEX
-
-        elif isinstance(self._style, logging.PercentStyle):
-            # PercentStyle is parent class of StringTemplateStyle and StrFormatStyle
-            # so it must be checked last.
-            formatter_style_pattern = STYLE_PERCENT_REGEX
-
+        if isinstance(self._style, str):
+            # Custom style with validate=False
+            style = self._style
         else:
-            raise ValueError(f"Style {self._style!r} is not supported")
+            # Standard logging styles
+            style = self._style._style
 
-        if self._fmt:
-            return formatter_style_pattern.findall(self._fmt)
+        if style == "%":
+            regex = STYLE_PERCENT_REGEX
+        elif style == "{":
+            regex = STYLE_STRING_FORMAT_REGEX
+        elif style == "$":
+            regex = STYLE_STRING_TEMPLATE_REGEX
+        else:
+            # Unknown style - return empty list
+            return []
 
-        return []
+        fields = []
+        for field in regex.findall(self._fmt):
+            # Handle nested format specifiers in str.format style
+            if style == "{" and ":" in field:
+                field = field.split(":")[0]
+            fields.append(field)
+
+        return list(set(fields))  # Return unique fields
 
     def serialize_log_record(self, log_record: LogRecord) -> str:
         """Returns the final representation of the log record.
