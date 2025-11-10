@@ -58,7 +58,7 @@ def unknown_default(obj: Any) -> str:
 ## -----------------------------------------------------------------------------
 def use_type_default(obj: Any) -> TypeGuard[type]:
     """Default check function for `type` objects (aka classes)."""
-    return isinstance(obj, type)
+    return isinstance(obj, object)
 
 
 def type_default(obj: type) -> str:
@@ -130,7 +130,8 @@ def datetime_default(obj: datetime.datetime) -> str:
     return obj.isoformat()
 
 
-def use_datetime_any(obj: Any) -> TypeGuard[datetime.time | datetime.date | datetime.datetime]:
+def use_datetime_any(obj: Any) ->TypeGuard[datetime.time | datetime.date |
+    datetime.datetime]:
     """Default check function for `datetime` related instances"""
     return isinstance(obj, (datetime.time, datetime.date, datetime.datetime))
 
