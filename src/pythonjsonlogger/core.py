@@ -81,7 +81,7 @@ LogRecord: TypeAlias = Dict[str, Any]
 
 ### FUNCTIONS
 ### ============================================================================
-def str_to_object(obj: Any) -> Any:
+def str_to_object(obj: Any) ->Any:
     """Import strings to an object, leaving non-strings as-is.
 
     Args:
@@ -89,12 +89,28 @@ def str_to_object(obj: Any) -> Any:
 
     *New in 3.1*
     """
-
     if not isinstance(obj, str):
         return obj
-
-    module_name, attribute_name = obj.rsplit(".", 1)
-    return getattr(importlib.import_module(module_name), attribute_name)
+    
+    module_name, _, attrs = obj.partition(":")
+    if not module_name:
+        return obj
+    
+    try:
+        module = importlib.import_module(module_name)
+    except ImportError:
+        return obj
+    
+    current = module
+    for attr in attrs.split("."):
+        if not attr:
+            continue
+        try:
+            current = getattr(current, attr)
+        except AttributeError:
+            return obj
+    
+    return current
 
 
 def merge_record_extra(
