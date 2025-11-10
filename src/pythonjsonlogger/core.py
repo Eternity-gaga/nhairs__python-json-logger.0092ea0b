@@ -344,7 +344,7 @@ class BaseJsonFormatter(logging.Formatter):
         return
 
     def _get_rename(self, key: str) -> str:
-        return self.rename_fields.get(key, key)
+        return key
 
     # Child Methods
     # ..........................................................................
