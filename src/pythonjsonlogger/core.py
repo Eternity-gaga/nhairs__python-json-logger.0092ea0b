@@ -141,21 +141,12 @@ class BaseJsonFormatter(logging.Formatter):
     ## Parent Methods
     ## -------------------------------------------------------------------------
     # pylint: disable=too-many-arguments,super-init-not-called
-    def __init__(
-        self,
-        fmt: Optional[str] = None,
-        datefmt: Optional[str] = None,
-        style: str = "%",
-        validate: bool = True,
-        *,
-        prefix: str = "",
-        rename_fields: Optional[Dict[str, str]] = None,
-        rename_fields_keep_missing: bool = False,
-        static_fields: Optional[Dict[str, Any]] = None,
-        reserved_attrs: Optional[Sequence[str]] = None,
-        timestamp: Union[bool, str] = False,
-        defaults: Optional[Dict[str, Any]] = None,
-    ) -> None:
+    def __init__(self, fmt: Optional[str]=None, datefmt: Optional[str]=None,
+        style: str='%', validate: bool=True, *, prefix: str='', rename_fields:
+        Optional[Dict[str, str]]=None, rename_fields_keep_missing: bool=False,
+        static_fields: Optional[Dict[str, Any]]=None, reserved_attrs: Optional[
+        Sequence[str]]=None, timestamp: Union[bool, str]=False, defaults:
+        Optional[Dict[str, Any]]=None) ->None:
         """
         Args:
             fmt: string representing fields to log
@@ -187,39 +178,33 @@ class BaseJsonFormatter(logging.Formatter):
           missing fields. The original behaviour, missing fields have a value of `None`, is still
           available by setting `rename_fields_keep_missing` to `True`.
         """
-        ## logging.Formatter compatibility
-        ## ---------------------------------------------------------------------
-        # Note: validate added in 3.8, defaults added in 3.10
-        if style in logging._STYLES:
-            _style = logging._STYLES[style][0](fmt)  # type: ignore[operator]
-            if validate:
-                _style.validate()
-            self._style = _style
-            self._fmt = _style._fmt
-
-        elif not validate:
-            self._style = style
-            self._fmt = fmt
-
-        else:
-            raise ValueError(f"Style must be one of: {','.join(logging._STYLES.keys())}")
-
+        # Initialize basic formatter attributes
+        self.fmt = fmt
         self.datefmt = datefmt
-
-        ## JSON Logging specific
-        ## ---------------------------------------------------------------------
+        self.style = style
+        self.validate = validate
+    
+        # Store additional parameters
         self.prefix = prefix
         self.rename_fields = rename_fields if rename_fields is not None else {}
         self.rename_fields_keep_missing = rename_fields_keep_missing
         self.static_fields = static_fields if static_fields is not None else {}
-        self.reserved_attrs = set(reserved_attrs if reserved_attrs is not None else RESERVED_ATTRS)
         self.timestamp = timestamp
-
-        self._required_fields = self.parse()
-        self._skip_fields = set(self._required_fields)
-        self._skip_fields.update(self.reserved_attrs)
         self.defaults = defaults if defaults is not None else {}
-        return
+    
+        # Set up reserved attributes
+        self._skip_fields = set(reserved_attrs) if reserved_attrs is not None else set(RESERVED_ATTRS)
+    
+        # Handle style initialization
+        if not validate:
+            # Custom style case - store as string
+            self._style = style
+        else:
+            # Standard style case - let logging.Formatter handle it
+            super().__init__(fmt, datefmt, style)
+    
+        # Parse format string to get required fields
+        self._required_fields = self.parse()
 
     def format(self, record: logging.LogRecord) -> str:
         """Formats a log record and serializes to json
