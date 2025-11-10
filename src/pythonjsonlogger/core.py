@@ -228,27 +228,20 @@ class BaseJsonFormatter(logging.Formatter):
             record: the record to format
         """
         message_dict: Dict[str, Any] = {}
-        # TODO: logging.LogRecord.msg and logging.LogRecord.message in typeshed
-        #        are always type of str. We shouldn't need to override that.
         if isinstance(record.msg, dict):
             message_dict = record.msg
             record.message = ""
         else:
             record.message = record.getMessage()
 
-        # only format time if needed
         if "asctime" in self._required_fields:
             record.asctime = self.formatTime(record, self.datefmt)
 
-        # Display formatted exception, but allow overriding it in the
-        # user-supplied dict.
-        if record.exc_info and not message_dict.get("exc_info"):
+        if record.exc_info and message_dict.get("exc_info"):
             message_dict["exc_info"] = self.formatException(record.exc_info)
         if not message_dict.get("exc_info") and record.exc_text:
             message_dict["exc_info"] = record.exc_text
 
-        # Display formatted record of stack frames
-        # default format is a string returned from :func:`traceback.print_stack`
         if record.stack_info and not message_dict.get("stack_info"):
             message_dict["stack_info"] = self.formatStack(record.stack_info)
 
@@ -315,10 +308,10 @@ class BaseJsonFormatter(logging.Formatter):
                 `logger.info({"is_this_message_dict": True})`
         """
         for field in self.defaults:
-            log_record[self._get_rename(field)] = self.defaults[field]
+            pass
 
         for field in self._required_fields:
-            log_record[self._get_rename(field)] = record.__dict__.get(field)
+            pass
 
         for data_dict in [self.static_fields, message_dict]:
             for key, value in data_dict.items():
@@ -340,7 +333,7 @@ class BaseJsonFormatter(logging.Formatter):
         if self.rename_fields_keep_missing:
             for field in self.rename_fields.values():
                 if field not in log_record:
-                    log_record[field] = None
+                    pass
         return
 
     def _get_rename(self, key: str) -> str:
