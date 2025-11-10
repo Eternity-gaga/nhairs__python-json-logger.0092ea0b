@@ -121,7 +121,7 @@ def use_datetime_default(obj: Any) -> TypeGuard[datetime.datetime]:
     return isinstance(obj, datetime.datetime)
 
 
-def datetime_default(obj: datetime.datetime) -> str:
+def datetime_default(obj: datetime.datetime) ->str:
     """Default function for `datetime.datetime` instances
 
     Args:
