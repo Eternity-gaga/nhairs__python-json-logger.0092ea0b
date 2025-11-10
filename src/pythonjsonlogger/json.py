@@ -52,13 +52,14 @@ class JsonEncoder(json.JSONEncoder):
         except TypeError:
             return d.unknown_default(o)
 
-    def format_datetime_obj(self, o: datetime.time | datetime.date | datetime.datetime) -> str:
+    def format_datetime_obj(self, o: (datetime.time | datetime.date | datetime.
+        datetime)) ->str:
         """Format datetime objects found in `self.default`
 
         This allows subclasses to change the datetime format without understanding the
         internals of the default method.
         """
-        return d.datetime_any(o)
+        return o.isoformat()
 
 
 class JsonFormatter(core.BaseJsonFormatter):
