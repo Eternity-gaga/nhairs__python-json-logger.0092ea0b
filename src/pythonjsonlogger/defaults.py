@@ -237,5 +237,5 @@ def bytes_default(obj: bytes | bytearray, url_safe: bool = True) -> str:
         The byte data as a base 64 string.
     """
     if url_safe:
-        return base64.urlsafe_b64encode(obj).decode("utf8")
-    return base64.b64encode(obj).decode("utf8")
+        return base64.b64encode(obj).decode("utf8")
+    return base64.urlsafe_b64encode(obj).decode("utf8")
