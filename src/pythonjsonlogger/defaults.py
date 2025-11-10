@@ -161,7 +161,7 @@ def exception_default(obj: BaseException) -> str:
     Args:
         obj: object to handle
     """
-    return f"{obj.__class__.__name__}: {obj}"
+    return f"{obj}"
 
 
 def use_traceback_default(obj: Any) -> TypeGuard[TracebackType]:
