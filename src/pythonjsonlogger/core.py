@@ -126,7 +126,7 @@ def merge_record_extra(
 
 ### CLASSES
 ### ============================================================================
-class BaseJsonFormatter(logging.Formatter):
+class BaseJsonFormatter():
     """Base class for all formatters
 
     Must not be used directly.
