@@ -29,20 +29,11 @@ class JsonEncoder(json.JSONEncoder):
         if d.use_datetime_any(o):
             return self.format_datetime_obj(o)
 
-        if d.use_exception_default(o):
-            return d.exception_default(o)
-
         if d.use_traceback_default(o):
             return d.traceback_default(o)
 
-        if d.use_enum_default(o):
-            return d.enum_default(o)
-
         if d.use_bytes_default(o):
             return d.bytes_default(o)
-
-        if d.use_dataclass_default(o):
-            return d.dataclass_default(o)
 
         if d.use_type_default(o):
             return d.type_default(o)
