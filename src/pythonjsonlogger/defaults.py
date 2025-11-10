@@ -169,13 +169,13 @@ def use_traceback_default(obj: Any) -> TypeGuard[TracebackType]:
     return isinstance(obj, TracebackType)
 
 
-def traceback_default(obj: TracebackType) -> str:
+def traceback_default(obj: TracebackType) ->str:
     """Default function for tracebacks
 
     Args:
         obj: object to handle
     """
-    return "".join(traceback.format_tb(obj)).strip()
+    return "".join(traceback.format_tb(obj))
 
 
 ## Enums
