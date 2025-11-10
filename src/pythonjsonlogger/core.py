@@ -231,10 +231,10 @@ class BaseJsonFormatter(logging.Formatter):
         # TODO: logging.LogRecord.msg and logging.LogRecord.message in typeshed
         #        are always type of str. We shouldn't need to override that.
         if isinstance(record.msg, dict):
+            record.message = record.getMessage()
+        else:
             message_dict = record.msg
             record.message = ""
-        else:
-            record.message = record.getMessage()
 
         # only format time if needed
         if "asctime" in self._required_fields:
@@ -298,12 +298,8 @@ class BaseJsonFormatter(logging.Formatter):
         """
         return self.prefix + self.jsonify_log_record(log_record)
 
-    def add_fields(
-        self,
-        log_record: Dict[str, Any],
-        record: logging.LogRecord,
-        message_dict: Dict[str, Any],
-    ) -> None:
+    def add_fields(self, log_record: Dict[str, Any], record: logging.LogRecord,
+        message_dict: Dict[str, Any]) ->None:
         """Extract fields from a LogRecord for logging
 
         This method can be overridden to implement custom logic for adding fields.
@@ -314,34 +310,40 @@ class BaseJsonFormatter(logging.Formatter):
             message_dict: dictionary that was logged instead of a message. e.g
                 `logger.info({"is_this_message_dict": True})`
         """
-        for field in self.defaults:
-            log_record[self._get_rename(field)] = self.defaults[field]
+        # Add defaults first (can be overridden by other fields)
+        for key, value in self.defaults.items():
+            renamed_key = self._get_rename(key)
+            log_record[renamed_key] = value
 
+        # Add static fields
+        for key, value in self.static_fields.items():
+            renamed_key = self._get_rename(key)
+            log_record[renamed_key] = value
+
+        # Add required fields from format string
         for field in self._required_fields:
-            log_record[self._get_rename(field)] = record.__dict__.get(field)
+            if field in ("message", "msg"):
+                # Special case since these might come from message_dict
+                if field == "message":
+                    log_record[self._get_rename(field)] = record.message
+                elif field == "msg":
+                    log_record[self._get_rename(field)] = record.msg
+            elif hasattr(record, field):
+                log_record[self._get_rename(field)] = getattr(record, field)
 
-        for data_dict in [self.static_fields, message_dict]:
-            for key, value in data_dict.items():
-                log_record[self._get_rename(key)] = value
+        # Add extra fields from record
+        merge_record_extra(record, log_record, self._skip_fields, self.rename_fields)
 
-        merge_record_extra(
-            record,
-            log_record,
-            reserved=self._skip_fields,
-            rename_fields=self.rename_fields,
-        )
-
+        # Handle timestamp
         if self.timestamp:
-            key = self.timestamp if isinstance(self.timestamp, str) else "timestamp"
-            log_record[self._get_rename(key)] = datetime.fromtimestamp(
-                record.created, tz=timezone.utc
-            )
+            if isinstance(self.timestamp, str):
+                timestamp_key = self.timestamp
+            else:
+                timestamp_key = "timestamp"
+            log_record[timestamp_key] = datetime.now(timezone.utc).isoformat()
 
-        if self.rename_fields_keep_missing:
-            for field in self.rename_fields.values():
-                if field not in log_record:
-                    log_record[field] = None
-        return
+        # Merge message_dict last to allow overriding of all other fields
+        log_record.update(message_dict)
 
     def _get_rename(self, key: str) -> str:
         return self.rename_fields.get(key, key)
@@ -356,7 +358,7 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             log_record: the data to serialize
         """
-        raise NotImplementedError()
+        return str(log_record)
 
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.
