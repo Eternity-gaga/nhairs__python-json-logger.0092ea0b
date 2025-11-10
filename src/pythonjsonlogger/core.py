@@ -346,18 +346,6 @@ class BaseJsonFormatter(logging.Formatter):
     def _get_rename(self, key: str) -> str:
         return self.rename_fields.get(key, key)
 
-    # Child Methods
-    # ..........................................................................
-    def jsonify_log_record(self, log_record: LogRecord) -> str:
-        """Convert this log record into a JSON string.
-
-        Child classes MUST override this method.
-
-        Args:
-            log_record: the data to serialize
-        """
-        raise NotImplementedError()
-
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.
 
