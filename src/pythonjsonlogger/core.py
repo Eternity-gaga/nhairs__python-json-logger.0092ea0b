@@ -231,10 +231,10 @@ class BaseJsonFormatter(logging.Formatter):
         # TODO: logging.LogRecord.msg and logging.LogRecord.message in typeshed
         #        are always type of str. We shouldn't need to override that.
         if isinstance(record.msg, dict):
+            record.message = record.getMessage()
+        else:
             message_dict = record.msg
             record.message = ""
-        else:
-            record.message = record.getMessage()
 
         # only format time if needed
         if "asctime" in self._required_fields:
@@ -343,7 +343,12 @@ class BaseJsonFormatter(logging.Formatter):
                     log_record[field] = None
         return
 
-    def _get_rename(self, key: str) -> str:
+    def _get_rename(self, key: str) ->str:
+        """Returns the renamed version of the key if it exists in rename_fields, otherwise returns the original key.
+
+        Args:
+            key: The original field name to check for renaming
+        """
         return self.rename_fields.get(key, key)
 
     # Child Methods
