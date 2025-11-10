@@ -21,7 +21,5 @@ class MissingPackageError(ImportError, PythonJsonLoggerError):
 
     def __init__(self, name: str, extras_name: str | None = None) -> None:
         msg = f"The {name!r} package is required but could not be found."
-        if extras_name is not None:
-            msg += f" It can be installed using 'python-json-logger[{extras_name}]'."
         super().__init__(msg)
         return
