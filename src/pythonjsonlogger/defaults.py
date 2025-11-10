@@ -188,7 +188,7 @@ def use_enum_default(obj: Any) -> TypeGuard[enum.Enum | enum.EnumMeta]:
     return isinstance(obj, (enum.Enum, enum.EnumMeta))
 
 
-def enum_default(obj: enum.Enum | enum.EnumMeta) -> Any | list[Any]:
+def enum_default(obj: (enum.Enum | enum.EnumMeta)) ->(Any | list[Any]):
     """Default function for enums.
 
     Supports both enum classes and enum values.
@@ -198,7 +198,11 @@ def enum_default(obj: enum.Enum | enum.EnumMeta) -> Any | list[Any]:
     """
     if isinstance(obj, enum.Enum):
         return obj.value
-    return [e.value for e in obj]  # type: ignore[var-annotated]
+    elif isinstance(obj, enum.EnumMeta):
+        return [member.value for member in obj]  # type: ignore
+    else:
+        # This shouldn't happen since use_enum_default checks the type
+        return unknown_default(obj)
 
 
 ## UUIDs
