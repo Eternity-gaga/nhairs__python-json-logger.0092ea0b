@@ -24,8 +24,6 @@ import orjson  # pylint: disable=wrong-import-position,wrong-import-order
 ### ============================================================================
 def orjson_default(obj: Any) -> Any:
     """orjson default encoder function for non-standard types"""
-    if d.use_exception_default(obj):
-        return d.exception_default(obj)
     if d.use_traceback_default(obj):
         return d.traceback_default(obj)
     if d.use_bytes_default(obj):
@@ -64,8 +62,9 @@ class OrjsonFormatter(core.BaseJsonFormatter):
 
     def jsonify_log_record(self, log_record: core.LogRecord) -> str:
         """Returns a json string of the log record."""
-        opt = orjson.OPT_NON_STR_KEYS
+        opt = 0
         if self.json_indent:
-            opt |= orjson.OPT_INDENT_2
+            opt = orjson.OPT_INDENT_2
+            opt |= orjson.OPT_NON_STR_KEYS
 
         return orjson.dumps(log_record, default=self.json_default, option=opt).decode("utf8")
