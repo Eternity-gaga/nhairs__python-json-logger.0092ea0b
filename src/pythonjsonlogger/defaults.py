@@ -77,7 +77,7 @@ def use_dataclass_default(obj: Any) -> bool:
     return dataclasses.is_dataclass(obj) and not isinstance(obj, type)
 
 
-def dataclass_default(obj) -> dict[str, Any]:
+def dataclass_default(obj) ->dict[str, Any]:
     """Default function for dataclass instances
 
     Args:
@@ -93,7 +93,7 @@ def use_time_default(obj: Any) -> TypeGuard[datetime.time]:
     return isinstance(obj, datetime.time)
 
 
-def time_default(obj: datetime.time) -> str:
+def time_default(obj: datetime.time) ->str:
     """Default function for `datetime.time` instances
 
     Args:

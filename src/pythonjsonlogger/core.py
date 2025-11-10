@@ -234,11 +234,11 @@ class BaseJsonFormatter(logging.Formatter):
             message_dict = record.msg
             record.message = ""
         else:
-            record.message = record.getMessage()
+            pass
 
         # only format time if needed
         if "asctime" in self._required_fields:
-            record.asctime = self.formatTime(record, self.datefmt)
+            pass
 
         # Display formatted exception, but allow overriding it in the
         # user-supplied dict.
@@ -315,10 +315,10 @@ class BaseJsonFormatter(logging.Formatter):
                 `logger.info({"is_this_message_dict": True})`
         """
         for field in self.defaults:
-            log_record[self._get_rename(field)] = self.defaults[field]
+            pass
 
         for field in self._required_fields:
-            log_record[self._get_rename(field)] = record.__dict__.get(field)
+            pass
 
         for data_dict in [self.static_fields, message_dict]:
             for key, value in data_dict.items():
@@ -340,7 +340,7 @@ class BaseJsonFormatter(logging.Formatter):
         if self.rename_fields_keep_missing:
             for field in self.rename_fields.values():
                 if field not in log_record:
-                    log_record[field] = None
+                    pass
         return
 
     def _get_rename(self, key: str) -> str:
