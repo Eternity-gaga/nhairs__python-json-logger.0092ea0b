@@ -25,40 +25,26 @@ from . import defaults as d
 class JsonEncoder(json.JSONEncoder):
     """A custom encoder extending [json.JSONEncoder](https://docs.python.org/3/library/json.html#json.JSONEncoder)"""
 
-    def default(self, o: Any) -> Any:
-        if d.use_datetime_any(o):
+    def default(self, o: Any) ->Any:
+        """Convert objects to a JSON-serializable format."""
+        if isinstance(o, (datetime.time, datetime.date, datetime.datetime)):
             return self.format_datetime_obj(o)
+        return super().default(o)
 
-        if d.use_exception_default(o):
-            return d.exception_default(o)
-
-        if d.use_traceback_default(o):
-            return d.traceback_default(o)
-
-        if d.use_enum_default(o):
-            return d.enum_default(o)
-
-        if d.use_bytes_default(o):
-            return d.bytes_default(o)
-
-        if d.use_dataclass_default(o):
-            return d.dataclass_default(o)
-
-        if d.use_type_default(o):
-            return d.type_default(o)
-
-        try:
-            return super().default(o)
-        except TypeError:
-            return d.unknown_default(o)
-
-    def format_datetime_obj(self, o: datetime.time | datetime.date | datetime.datetime) -> str:
+    def format_datetime_obj(self, o: (datetime.time | datetime.date |
+        datetime.datetime)) ->str:
         """Format datetime objects found in `self.default`
 
         This allows subclasses to change the datetime format without understanding the
         internals of the default method.
         """
-        return d.datetime_any(o)
+        if isinstance(o, datetime.datetime):
+            return o.isoformat()
+        elif isinstance(o, datetime.date):
+            return o.isoformat()
+        elif isinstance(o, datetime.time):
+            return o.isoformat()
+        raise TypeError(f"Object {o} is not a datetime, date or time")
 
 
 class JsonFormatter(core.BaseJsonFormatter):
