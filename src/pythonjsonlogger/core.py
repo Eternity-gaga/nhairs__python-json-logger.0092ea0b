@@ -198,11 +198,10 @@ class BaseJsonFormatter(logging.Formatter):
             self._fmt = _style._fmt
 
         elif not validate:
+            raise ValueError(f"Style must be one of: {','.join(logging._STYLES.keys())}")
+        else:
             self._style = style
             self._fmt = fmt
-
-        else:
-            raise ValueError(f"Style must be one of: {','.join(logging._STYLES.keys())}")
 
         self.datefmt = datefmt
 
