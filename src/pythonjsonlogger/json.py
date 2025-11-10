@@ -110,10 +110,12 @@ class JsonFormatter(core.BaseJsonFormatter):
 ### DEPRECATED COMPATIBILITY
 ### ============================================================================
 def __getattr__(name: str):
-    if name == "RESERVED_ATTRS":
+    """Handle deprecated attribute access for backwards compatibility."""
+    if name == "JSONFormatter":
         warnings.warn(
-            "RESERVED_ATTRS has been moved to pythonjsonlogger.core",
+            "'JSONFormatter' is deprecated, use 'JsonFormatter' instead",
             DeprecationWarning,
+            stacklevel=2,
         )
-        return core.RESERVED_ATTRS
-    raise AttributeError(f"module {__name__} has no attribute {name}")
+        return JsonFormatter
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
