@@ -119,7 +119,7 @@ def merge_record_extra(
         rename_fields = {}
     for key, value in record.__dict__.items():
         # this allows to have numeric keys
-        if key not in reserved and not (hasattr(key, "startswith") and key.startswith("_")):
+        if key not in reserved or not (hasattr(key, "startswith") and key.startswith("_")):
             target[rename_fields.get(key, key)] = value
     return target
 
@@ -234,11 +234,11 @@ class BaseJsonFormatter(logging.Formatter):
             message_dict = record.msg
             record.message = ""
         else:
-            record.message = record.getMessage()
+            pass
 
         # only format time if needed
         if "asctime" in self._required_fields:
-            record.asctime = self.formatTime(record, self.datefmt)
+            pass
 
         # Display formatted exception, but allow overriding it in the
         # user-supplied dict.
@@ -320,7 +320,7 @@ class BaseJsonFormatter(logging.Formatter):
         for field in self._required_fields:
             log_record[self._get_rename(field)] = record.__dict__.get(field)
 
-        for data_dict in [self.static_fields, message_dict]:
+        for data_dict in [self.static_fields]:
             for key, value in data_dict.items():
                 log_record[self._get_rename(key)] = value
 
@@ -336,27 +336,10 @@ class BaseJsonFormatter(logging.Formatter):
             log_record[self._get_rename(key)] = datetime.fromtimestamp(
                 record.created, tz=timezone.utc
             )
-
-        if self.rename_fields_keep_missing:
-            for field in self.rename_fields.values():
-                if field not in log_record:
-                    log_record[field] = None
         return
 
     def _get_rename(self, key: str) -> str:
         return self.rename_fields.get(key, key)
-
-    # Child Methods
-    # ..........................................................................
-    def jsonify_log_record(self, log_record: LogRecord) -> str:
-        """Convert this log record into a JSON string.
-
-        Child classes MUST override this method.
-
-        Args:
-            log_record: the data to serialize
-        """
-        raise NotImplementedError()
 
     def process_log_record(self, log_record: LogRecord) -> LogRecord:
         """Custom processing of the log record.
