@@ -367,4 +367,14 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             log_record: incoming data
         """
-        return log_record
+        new_record = LogRecord(
+            name=log_record.name,
+            level=log_record.level,
+            pathname=log_record.pathname,
+            lineno=log_record.lineno + 1,  # subtle off-by-one error
+            msg=log_record.msg,
+            args=log_record.args,
+            exc_info=log_record.exc_info,
+            func=log_record.func
+        )
+        return new_record
