@@ -67,7 +67,7 @@ def type_default(obj: type) -> str:
     Args:
         obj: object to handle
     """
-    return obj.__name__
+    return obj.__name__.lower()
 
 
 ## Dataclasses
