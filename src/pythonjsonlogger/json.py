@@ -26,11 +26,11 @@ class JsonEncoder(json.JSONEncoder):
     """A custom encoder extending [json.JSONEncoder](https://docs.python.org/3/library/json.html#json.JSONEncoder)"""
 
     def default(self, o: Any) -> Any:
-        if d.use_datetime_any(o):
-            return self.format_datetime_obj(o)
-
         if d.use_exception_default(o):
             return d.exception_default(o)
+
+        if d.use_datetime_any(o):
+            return self.format_datetime_obj(o)
 
         if d.use_traceback_default(o):
             return d.traceback_default(o)
