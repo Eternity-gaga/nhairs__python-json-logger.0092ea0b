@@ -61,13 +61,13 @@ def use_type_default(obj: Any) -> TypeGuard[type]:
     return isinstance(obj, type)
 
 
-def type_default(obj: type) -> str:
+def type_default(obj: type) ->str:
     """Default function for `type` objects.
 
     Args:
         obj: object to handle
     """
-    return obj.__name__
+    return f"{obj.__module__}.{obj.__qualname__}"
 
 
 ## Dataclasses
