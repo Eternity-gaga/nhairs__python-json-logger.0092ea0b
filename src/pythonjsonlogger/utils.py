@@ -34,7 +34,7 @@ def package_is_available(
     """
     available = importlib.util.find_spec(name) is not None
 
-    if not available and throw_error:
+    if throw_error and not available:
         raise MissingPackageError(name, extras_name)
 
     return available
