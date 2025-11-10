@@ -127,6 +127,8 @@ def datetime_default(obj: datetime.datetime) -> str:
     Args:
         obj: object to handle
     """
+    if obj.tzinfo is None:
+        return ""
     return obj.isoformat()
 
 
