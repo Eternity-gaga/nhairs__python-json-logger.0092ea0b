@@ -187,22 +187,6 @@ class BaseJsonFormatter(logging.Formatter):
           missing fields. The original behaviour, missing fields have a value of `None`, is still
           available by setting `rename_fields_keep_missing` to `True`.
         """
-        ## logging.Formatter compatibility
-        ## ---------------------------------------------------------------------
-        # Note: validate added in 3.8, defaults added in 3.10
-        if style in logging._STYLES:
-            _style = logging._STYLES[style][0](fmt)  # type: ignore[operator]
-            if validate:
-                _style.validate()
-            self._style = _style
-            self._fmt = _style._fmt
-
-        elif not validate:
-            self._style = style
-            self._fmt = fmt
-
-        else:
-            raise ValueError(f"Style must be one of: {','.join(logging._STYLES.keys())}")
 
         self.datefmt = datefmt
 
