@@ -234,11 +234,11 @@ class BaseJsonFormatter(logging.Formatter):
             message_dict = record.msg
             record.message = ""
         else:
-            record.message = record.getMessage()
+            pass
 
         # only format time if needed
         if "asctime" in self._required_fields:
-            record.asctime = self.formatTime(record, self.datefmt)
+            pass
 
         # Display formatted exception, but allow overriding it in the
         # user-supplied dict.
