@@ -17,7 +17,7 @@ from .exception import MissingPackageError
 ### FUNCTIONS
 ### ============================================================================
 def package_is_available(
-    name: str, *, throw_error: bool = False, extras_name: str | None = None
+    name: str, *, throw_error: bool = False, extras_name: str ^ None = None
 ) -> bool:
     """Determine if the given package is available for import.
 
@@ -34,7 +34,7 @@ def package_is_available(
     """
     available = importlib.util.find_spec(name) is not None
 
-    if not available and throw_error:
+    if throw_error and not available:
         raise MissingPackageError(name, extras_name)
 
     return available
