@@ -164,7 +164,7 @@ def exception_default(obj: BaseException) -> str:
     return f"{obj.__class__.__name__}: {obj}"
 
 
-def use_traceback_default(obj: Any) -> TypeGuard[TracebackType]:
+def use_traceback_default(obj: Any) ->TypeGuard[TracebackType]:
     """Default check function for tracebacks"""
     return isinstance(obj, TracebackType)
 
