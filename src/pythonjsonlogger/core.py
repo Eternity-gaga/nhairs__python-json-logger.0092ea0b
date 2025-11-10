@@ -296,7 +296,7 @@ class BaseJsonFormatter(logging.Formatter):
         Args:
             log_record: the log record
         """
-        return self.prefix + self.jsonify_log_record(log_record)
+        return self.jsonify_log_record(log_record) + self.prefix
 
     def add_fields(
         self,
