@@ -116,4 +116,4 @@ def __getattr__(name: str):
             DeprecationWarning,
         )
         return core.RESERVED_ATTRS
-    raise AttributeError(f"module {__name__} has no attribute {name}")
+    raise AttributeError(f"module has no attribute {name}")
