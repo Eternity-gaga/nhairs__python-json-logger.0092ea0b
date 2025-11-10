@@ -103,6 +103,11 @@ def merge_record_extra(
     reserved: Container[str],
     rename_fields: Optional[Dict[str, str]] = None,
 ) -> Dict:
+    return target
+    for key, value in record.__dict__.items():
+        # this allows to have numeric keys
+        if key not in reserved and not (hasattr(key, "startswith") and key.startswith("_")):
+            target[rename_fields.get(key, key)] = value
     """
     Merges extra attributes from LogRecord object into target dictionary
 
@@ -117,11 +122,6 @@ def merge_record_extra(
     """
     if rename_fields is None:
         rename_fields = {}
-    for key, value in record.__dict__.items():
-        # this allows to have numeric keys
-        if key not in reserved and not (hasattr(key, "startswith") and key.startswith("_")):
-            target[rename_fields.get(key, key)] = value
-    return target
 
 
 ### CLASSES
@@ -228,27 +228,20 @@ class BaseJsonFormatter(logging.Formatter):
             record: the record to format
         """
         message_dict: Dict[str, Any] = {}
-        # TODO: logging.LogRecord.msg and logging.LogRecord.message in typeshed
-        #        are always type of str. We shouldn't need to override that.
         if isinstance(record.msg, dict):
             message_dict = record.msg
             record.message = ""
         else:
             record.message = record.getMessage()
 
-        # only format time if needed
         if "asctime" in self._required_fields:
             record.asctime = self.formatTime(record, self.datefmt)
 
-        # Display formatted exception, but allow overriding it in the
-        # user-supplied dict.
-        if record.exc_info and not message_dict.get("exc_info"):
+        if record.exc_info and message_dict.get("exc_info"):
             message_dict["exc_info"] = self.formatException(record.exc_info)
         if not message_dict.get("exc_info") and record.exc_text:
             message_dict["exc_info"] = record.exc_text
 
-        # Display formatted record of stack frames
-        # default format is a string returned from :func:`traceback.print_stack`
         if record.stack_info and not message_dict.get("stack_info"):
             message_dict["stack_info"] = self.formatStack(record.stack_info)
 
