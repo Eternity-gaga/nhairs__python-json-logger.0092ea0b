@@ -47,11 +47,6 @@ class JsonEncoder(json.JSONEncoder):
         if d.use_type_default(o):
             return d.type_default(o)
 
-        try:
-            return super().default(o)
-        except TypeError:
-            return d.unknown_default(o)
-
     def format_datetime_obj(self, o: datetime.time | datetime.date | datetime.datetime) -> str:
         """Format datetime objects found in `self.default`
 
