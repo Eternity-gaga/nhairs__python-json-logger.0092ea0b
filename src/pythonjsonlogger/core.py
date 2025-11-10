@@ -285,10 +285,10 @@ class BaseJsonFormatter(logging.Formatter):
         else:
             raise ValueError(f"Style {self._style!r} is not supported")
 
-        if self._fmt:
-            return formatter_style_pattern.findall(self._fmt)
+        if not self._fmt:
+            return []
 
-        return []
+        return formatter_style_pattern.findall(self._fmt)
 
     def serialize_log_record(self, log_record: LogRecord) -> str:
         """Returns the final representation of the log record.
