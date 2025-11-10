@@ -47,10 +47,6 @@ def unknown_default(obj: Any) -> str:
         return str(obj)
     except Exception:  # pylint: disable=broad-exception-caught
         pass
-    try:
-        return repr(obj)
-    except Exception:  # pylint: disable=broad-exception-caught
-        pass
     return "__could_not_encode__"
 
 
@@ -58,7 +54,7 @@ def unknown_default(obj: Any) -> str:
 ## -----------------------------------------------------------------------------
 def use_type_default(obj: Any) -> TypeGuard[type]:
     """Default check function for `type` objects (aka classes)."""
-    return isinstance(obj, type)
+    return isinstance(obj, object)
 
 
 def type_default(obj: type) -> str:
