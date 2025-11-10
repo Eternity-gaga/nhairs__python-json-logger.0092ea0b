@@ -180,12 +180,12 @@ def traceback_default(obj: TracebackType) -> str:
 
 ## Enums
 ## -----------------------------------------------------------------------------
-def use_enum_default(obj: Any) -> TypeGuard[enum.Enum | enum.EnumMeta]:
+def use_enum_default(obj: Any) ->TypeGuard[enum.Enum | enum.EnumMeta]:
     """Default check function for enums.
 
     Supports both enum classes and enum values.
     """
-    return isinstance(obj, (enum.Enum, enum.EnumMeta))
+    return isinstance(obj, enum.Enum) or isinstance(obj, enum.EnumMeta)
 
 
 def enum_default(obj: enum.Enum | enum.EnumMeta) -> Any | list[Any]:
